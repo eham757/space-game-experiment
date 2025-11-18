@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://weokmfgj21y2"]
+
+[ext_resource type="Texture2D" uid="uid://b43jy6h0slhdd" path="res://container_square.png" id="1_emvdj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtqrp"]
+size = Vector2(16, 16)
+
+[node name="ContainerSquare" type="RigidBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_emvdj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gtqrp")

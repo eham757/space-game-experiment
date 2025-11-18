@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	#print(linear_velocity.length())
 	if Input.is_action_pressed("accelerate"):
 		var forward_direction = Vector2.RIGHT.rotated(rotation)
@@ -37,6 +37,6 @@ func _process(delta: float) -> void:
 		print("break")
 		print("linear_damp:", linear_damp)
 		print("base_linear_damp:", base_linear_damp)
-		linear_damp = base_linear_damp if linear_damp == 0 else 0
+		linear_damp = base_linear_damp if linear_damp == 0.0 else 0.0
 	
 	movement_stats_changed.emit(linear_velocity.length(), rotation_degrees)

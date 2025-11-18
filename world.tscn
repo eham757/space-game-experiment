@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://dtjeueovqkqbx"]
+[gd_scene load_steps=6 format=3 uid="uid://dtjeueovqkqbx"]
 
-[ext_resource type="PackedScene" uid="uid://b41n4qnrmfxar" path="res://player.tscn" id="1_f3sb7"]
-[ext_resource type="Texture2D" uid="uid://bvqe6cdioyc3d" path="res://SpaceStarsLowestLayer.png" id="2_fj7yv"]
-[ext_resource type="Texture2D" uid="uid://brcxyywld4c73" path="res://SpaceStarsSecondLayer.png" id="2_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://b1wsmnugkyvgg" path="res://hud.tscn" id="4_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://bvqe6cdioyc3d" path="res://backgrounds/SpaceStarsLowestLayer.png" id="1_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://b41n4qnrmfxar" path="res://player/player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://brcxyywld4c73" path="res://backgrounds/SpaceStarsSecondLayer.png" id="2_036b0"]
+[ext_resource type="PackedScene" uid="uid://weokmfgj21y2" path="res://container_square.tscn" id="3_036b0"]
+[ext_resource type="PackedScene" uid="uid://b1wsmnugkyvgg" path="res://hud/hud.tscn" id="4_aqk2v"]
 
 [node name="World" type="Node2D"]
 
@@ -15,7 +16,7 @@ repeat_size = Vector2(2048, 2048)
 [node name="TextureRect" type="TextureRect" parent="BackgroundParallax/BaseBackgroundLayer"]
 offset_right = 2048.0
 offset_bottom = 2048.0
-texture = ExtResource("2_fj7yv")
+texture = ExtResource("1_aqk2v")
 stretch_mode = 1
 
 [node name="SecondBackgroundLayer" type="Parallax2D" parent="BackgroundParallax"]
@@ -25,13 +26,15 @@ repeat_size = Vector2(2048, 2048)
 [node name="TextureRect" type="TextureRect" parent="BackgroundParallax/SecondBackgroundLayer"]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("2_tlwt5")
+texture = ExtResource("2_036b0")
 
 [node name="Player" parent="." instance=ExtResource("1_f3sb7")]
 position = Vector2(72, 62)
+mass = 4.0
 linear_damp = 1.0
 angular_damp = 0.1
-acc = 60
+rot_acc = 0.03
+acc = 120
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 limit_enabled = false
@@ -43,3 +46,29 @@ offset_top = 62.0
 offset_right = 72.0
 offset_bottom = 62.0
 dataNode = NodePath("../Player")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="ContainerSquare" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(692, 550)
+
+[node name="ContainerSquare2" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(175, 138)
+
+[node name="ContainerSquare3" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(205, 107)
+
+[node name="ContainerSquare4" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(207, 144)
+
+[node name="ContainerSquare5" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(239, 122)
+
+[node name="ContainerSquare6" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(251, 79)
+
+[node name="ContainerSquare7" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(270, 95)
+
+[node name="ContainerSquare8" parent="Node" instance=ExtResource("3_036b0")]
+position = Vector2(304, 115)

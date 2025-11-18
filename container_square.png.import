@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvqe6cdioyc3d"
-path="res://.godot/imported/SpaceStarsLowestLayer.png-194b335e75e4cfee7368d62bd1f04c5b.ctex"
+uid="uid://b43jy6h0slhdd"
+path="res://.godot/imported/container_square.png-5ec41514527961b6bdb8061f827ffa1e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SpaceStarsLowestLayer.png"
-dest_files=["res://.godot/imported/SpaceStarsLowestLayer.png-194b335e75e4cfee7368d62bd1f04c5b.ctex"]
+source_file="res://container_square.png"
+dest_files=["res://.godot/imported/container_square.png-5ec41514527961b6bdb8061f827ffa1e.ctex"]
 
 [params]
 
