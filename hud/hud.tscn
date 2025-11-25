@@ -13,7 +13,14 @@ script = ExtResource("1_37p78")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Speed" type="Label" parent="CanvasLayer"]
+[node name="SpeedLabel" type="Label" parent="CanvasLayer"]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "TEXT"
+
+[node name="BrakeLabel" type="Label" parent="CanvasLayer"]
+visible = false
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 47.0
+text = "Braking"
