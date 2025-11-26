@@ -1,0 +1,169 @@
+# Copilot Instructions for Space Game Experiment
+
+## Project Overview
+This is a Godot 4 space game with physics-based movement. The project includes a player ship, HUD, and systems for enemies.
+
+## Architecture
+
+### Core Classes
+- **Ship** (base class): Shared movement logic for all ships (acceleration, deceleration, rotation, braking)
+- **Player** (extends Ship): Player-controlled ship with input handling and HUD signals
+- **ShipStats**: Resource that stores ship statistics (speed, acceleration, damping values)
+
+### Folder Structure
+- `player/` - Player ship logic and scene
+- `ships/` - Enemy and shared ship logic
+- `hud/` - User interface components
+- `backgrounds/` - Parallax background layers
+
+## Key Conventions
+
+### Physics
+- Use `RigidBody2D` with `apply_central_force()` for movement
+- Speed clamped to `ship_stats.max_speed`
+- Angular velocity clamped to `ship_stats.max_rot_speed`
+- Linear damping toggled for braking mechanic
+
+### Signals
+- `movement_stats_changed(speed: float, direction: float)` - Emitted every frame for HUD updates
+- `brake_toggled(is_braking: bool)` - Emitted when brake state changes
+
+### Input Actions
+- `accelerate` - Move forward
+- `deaccelerate` - Move backward
+- `turn_left` - Rotate counter-clockwise
+- `turn_right` - Rotate clockwise
+- `brake` - Toggle braking damping
+
+## GDScript Style Guide
+
+### File Structure and Member Order
+Follow this order in all script files:
+
+```gdscript
+# 1. Class declaration and docstring
+extends BaseClass
+class_name MyClass
+## Optional brief description
+
+# 2. Constants (SCREAMING_SNAKE_CASE)
+const MAX_ITERATIONS = 10
+const EPSILON = 0.001
+
+# 3. Enums
+enum State { IDLE, RUNNING, PAUSED }
+
+# 4. Signals
+signal health_changed(new_health: int)
+signal state_changed(old_state: State, new_state: State)
+
+# 5. Exported variables (@export, @export_range, etc.)
+@export var speed: float = 100.0
+@export_range(0.0, 1.0) var friction: float = 0.1
+
+# 6. Public member variables (initialized at declaration)
+var velocity: Vector2 = Vector2.ZERO
+
+# 7. Private member variables (with leading underscore)
+var _animation_progress: float = 0.0
+var _is_initialized: bool = false
+
+# 8. Lifecycle methods (_ready, _process, _physics_process, etc.)
+func _ready() -> void:
+	pass
+
+func _process(delta: float) -> void:
+	pass
+
+func _physics_process(delta: float) -> void:
+	pass
+
+# 9. Input handling methods
+func _input(event: InputEvent) -> void:
+	pass
+
+func _on_signal_received() -> void:
+	pass
+
+# 10. Public methods
+func public_method() -> void:
+	pass
+
+# 11. Private/internal methods (with leading underscore)
+func _private_helper() -> void:
+	pass
+```
+
+### Naming Conventions
+- **Constants**: `SCREAMING_SNAKE_CASE` - `MAX_HEALTH`, `SPAWN_RATE`
+- **Variables/Methods**: `snake_case` - `player_velocity`, `apply_damage()`
+- **Private members**: Leading underscore - `_internal_cache`, `_calculate_value()`
+- **Classes/Types**: `PascalCase` - `Player`, `ShipStats`, `EnemyAI`
+- **Enums**: `PascalCase` with `SCREAMING_SNAKE_CASE` values - `enum State { IDLE, RUNNING }`
+
+### Type Hints
+- **Always use type hints** for function parameters and return values
+- Use explicit types instead of relying on inference
+```gdscript
+# Good
+func calculate_damage(base_damage: int, multiplier: float) -> int:
+	return int(base_damage * multiplier)
+
+# Avoid
+func calculate_damage(base_damage, multiplier):
+	return base_damage * multiplier
+```
+
+### Signals
+- Define all signals at the top of the class (before member variables)
+- Use descriptive names with past tense when they indicate state changes
+- Include parameter types in signal definitions
+```gdscript
+signal health_changed(new_health: int)
+signal died(cause: String)
+signal state_transitioned(from_state: State, to_state: State)
+```
+
+### Export Variables
+- Group related exports using `@export_group()`
+- Use `@export_category()` for major sections
+- Always provide default values
+```gdscript
+@export_category("Movement")
+@export var max_speed: float = 100.0
+@export var acceleration: float = 50.0
+
+@export_category("Physics")
+@export var friction: float = 0.1
+```
+
+## Development Guidelines
+
+1. **Ship Creation**: Create new ships by extending the `Ship` class and overriding `handle_rotation()` and `handle_braking()` for AI logic
+2. **Statistics**: Store ship parameters in `ShipStats` resources, not hardcoded values
+3. **Signals**: Use signals for communication between systems (ship → HUD, ship → game manager)
+4. **Type Hints**: Use GDScript type hints for all function parameters and return values
+5. **Magic Numbers**: Extract hardcoded values into `@export` variables or constants
+6. **Code Organization**: Follow the file structure order above strictly
+7. **Access Control**: Use private methods (`_method_name`) for internal helpers, public for API
+8. **Performance**: Cache frequently accessed nodes/values in `_ready()`
+
+## Common Tasks
+
+### Adding a new enemy type
+1. Create `ships/enemy_name.gd` extending `Ship`
+2. Override `handle_rotation()` for AI steering
+3. Override `handle_braking()` for AI speed management
+4. Create corresponding `.tscn` scene in `ships/`
+
+### Adding UI elements
+1. Add nodes to `hud/hud.tscn`
+2. Connect player's `movement_stats_changed` signal in `hud.gd`
+3. Update display in the signal handler
+
+### Tuning movement
+Edit `ShipStats` export variables in the scene inspector:
+- `acc` - Acceleration force
+- `max_speed` - Speed limit
+- `rot_acc` - Rotation speed
+- `speed_damp` - Braking damping factor
